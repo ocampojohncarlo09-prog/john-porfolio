@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery | My Portfolio</title>
+
+    <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#f4f4f4;
+      color:#333;
+      overflow-x:hidden;
+    }
+
+    /* HEADER */
+    header{
+      background:#111;
+      color:white;
+      padding:20px 0;
+      text-align:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      animation:slideDown 1s ease;
+    }
+
+    nav{
+      margin-top:10px;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin:0 15px;
+      position:relative;
+      transition:0.3s;
+    }
+
+    nav a::after{
+      content:'';
+      width:0%;
+      height:2px;
+      background:#00bcd4;
+      position:absolute;
+      left:0;
+      bottom:-5px;
+      transition:0.4s;
+    }
+
+    nav a:hover::after{
+      width:100%;
+    }
+
+    nav a:hover{
+      color:#00bcd4;
+    }
+
+    /* HERO SECTION */
+    .hero{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      background:linear-gradient(135deg,#00bcd4,#2196f3);
+      color:white;
+      padding:20px;
+      overflow:hidden;
+    }
+
+    .hero-content{
+      animation:fadeIn 2s ease;
+    }
+
+    .hero h1{
+      font-size:60px;
+      margin-bottom:10px;
+      animation:floatText 3s ease-in-out infinite;
+    }
+
+    .hero p{
+      font-size:22px;
+      margin-bottom:20px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:12px 28px;
+      background:white;
+      color:#2196f3;
+      text-decoration:none;
+      border-radius:30px;
+      font-weight:bold;
+      transition:0.4s;
+    }
+
+    .btn:hover{
+      transform:scale(1.1);
+      background:#111;
+      color:white;
+      box-shadow:0 0 15px rgba(255,255,255,0.5);
+    }
+
+    /* SECTIONS */
+    section{
+      padding:70px 20px;
+      max-width:1100px;
+      margin:auto;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:40px;
+      font-size:35px;
+      color:#2196f3;
+      position:relative;
+      animation:fadeUp 1s ease;
+    }
+
+    .section-title::after{
+      content:'';
+      width:80px;
+      height:4px;
+      background:#2196f3;
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:-10px;
+      border-radius:5px;
+    }
+
+    /* ABOUT */
+    .about{
+      text-align:center;
+      font-size:18px;
+      animation:fadeUp 1.5s ease;
+    }
+
+    /* SKILLS */
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+      gap:20px;
+    }
+
+    .skill-box{
+      background:white;
+      padding:25px;
+      border-radius:15px;
+      text-align:center;
+      font-weight:bold;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      transition:0.4s;
+      animation:zoomIn 1s ease;
+    }
+
+    .skill-box:hover{
+      transform:translateY(-10px) rotate(2deg);
+      background:#2196f3;
+      color:white;
+    }
+
+    /* PROJECTS */
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .project-card{
+      background:white;
+      border-radius:15px;
+      overflow:hidden;
+      box-shadow:0 4px 15px rgba(0,0,0,0.1);
+      transition:0.5s;
+      animation:fadeUp 1s ease;
+    }
+
+    .project-card:hover{
+      transform:translateY(-10px) scale(1.03);
+    }
+
+    .project-card img{
+      width:100%;
+      height:200px;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .project-card:hover img{
+      transform:scale(1.1);
+    }
+
+    .project-content{
+      padding:20px;
+    }
+
+    /* CONTACT */
+    .contact{
+      text-align:center;
+      font-size:18px;
+      animation:fadeIn 2s ease;
+    }
+
+    /* FOOTER */
+    footer{
+      background:#111;
+      color:white;
+      text-align:center;
+      padding:20px;
+      margin-top:40px;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+      }
+      to{
+        opacity:1;
+      }
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes zoomIn{
+      from{
+        transform:scale(0.5);
+        opacity:0;
+      }
+      to{
+        transform:scale(1);
+        opacity:1;
+      }
+    }
+
+    @keyframes slideDown{
+      from{
+        transform:translateY(-100%);
+      }
+      to{
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes floatText{
+      0%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-10px);
+      }
+      100%{
+        transform:translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:40px;
+      }
+
+      .hero p{
+        font-size:18px;
+      }
+
+      nav a{
+        margin:0 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>My Portfolio</h1>
+    <nav>
+      <a href="index.html">Home</a> 
+      <a href="about.html">About</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+      <a href="gallery.html">Gallery</a>
+    </nav>
+  </header>
+
+  <section id="projects">
+    <h2 class="section-title">Gallery</h2>
+
+    <div class="projects">
+
+      <div class="project-card">
+        <img src="images/66cc8632-33a5-48ad-a930-8ce1702ada26.jpg" alt="Project">
+        <div class="project-content">
+          <h3>History made! This is my very first time becoming a champion, and the feeling is absolutely priceless! Standing here with my team, holding the title of Champions in the Triple J Basketball League 21 Under Season 2. All the hard work, sweat, and dedication finally paid off. Dreams do come true! So grateful for this moment and for everyone who supported us.</h3>
+          <p></p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="images/29cabdc9-f87c-4640-b28f-328945e07a25.jpg" alt="Project">
+        <div class="project-content">
+          <h3>Taking a break to enjoy the beauty of nature! Standing here with the vast green landscape and beautiful sky as my backdrop. The fresh air and peaceful view are just perfect for relaxing and recharging.</h3>
+          <p></p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="images/798f63e1-0d28-4c6d-8b20-67b3d05a9131.jpg" alt="Project">
+        <div class="project-content">
+          <h3>Just got out of church with my cousin, feeling blessed and happy! We’re both making our peace signs, enjoying the nice weather and each other’s company. Simple moments like these are the best ones to cherish.</h3>
+          <p></p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="images/6fc30101-5d08-48be-a8f5-aed0cb538ca2.jpg" alt="Project">
+        <div class="project-content">
+          <h3>Proud moment captured! Standing together with my dad, my brother, and our amazing teammates as we celebrate being champions! t means so much to share this victory with family and the guys who worked so hard for it. Nothing beats the feeling of winning together on the court.</h3>
+          <p></p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="images/7577330e-f2bb-4abb-bcbb-fa5f45a78966.jpg" alt="Project">
+        <div class="project-content">
+          <h3>Celebrating my special day surrounded by the people I love most – my family! We’re all smiling and posing together under the 'Happy Birthday' banner, making memories that I’ll cherish forever. Even our furry friend joined in on the fun.</h3>
+          <p></p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="images/febfc768-018f-4eff-ad3d-4e8832f9cd5f.jpg" alt="Project">
+        <div class="project-content">
+          <h3>On my way to the province, enjoying the cool sea breeze and the beautiful view of the ocean as the sun begins to set. Standing here on the deck, feeling calm and excited to be heading home.</h3>
+          <p></p>
+        </div>
+      </div>
+
+
+    </div>
+  </section>
+
